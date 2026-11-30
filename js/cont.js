@@ -27,7 +27,8 @@ async function cont() {
         for(let i = 0 ; i < category.length ; i++){
             totocategory += 1 
         }
-        console.log(totocategory)
+        const total = document.querySelector("#total")
+        total.innerHTML =   `<p class="font-bold text-center relative top-2" id="total">total de références : ${totocategory}</p>`
     }
     catch(error){
           console.log(error)
