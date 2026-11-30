@@ -29,6 +29,14 @@ async function cont() {
         }
         const total = document.querySelector("#total")
         total.innerHTML =   `<p class="font-bold text-center relative top-2" id="total">total de références : ${totocategory}</p>`
+
+        let money = 0
+        for(let i = 0 ; i < data.plants.length ; i ++){
+            let argent = data.plants[i].price
+            money += argent
+        }
+        const moneyp = document.querySelector("#money")
+        moneyp.innerHTML = `<p class="font-bold text-center relative top-2" id="money"> totale de l'inventaire: ${money}DH</p>`        
     }
     catch(error){
           console.log(error)
