@@ -5,6 +5,7 @@ let page = 1
 const limit = 20
 let totalPage = 1
 let allData = []
+let searchValue = ""
 
 async function getData() {
   try {
@@ -17,12 +18,14 @@ async function getData() {
     totalPage = Math.ceil(allData.length / limit)
 
     const searcheInput = document.querySelector("#serche")
-    searcheInput.addEventListener("input", async(e)=>{
-      const searchevalue = e.target.value.toLowerCase();
-      const result = data.filter(se=> se.name.toLowerCase().includes(searchevalue))
+    searcheInput.addEventListener("input", (e)=>{
+      searchValue = e.target.value.toLowerCase()
+      const result = allData.filter(se=> se.name.toLowerCase().includes(searchValue))
+      totalPage = Math.ceil(result.length / limit)
+      const item = result.slice(0, limit)
+       render(item)
       console.log(result)
     })
-
     showPage(1)
   } catch (error) {
     console.error(error)
@@ -41,7 +44,7 @@ function showPage(p) {
 function render(items) {
   list.innerHTML = items
     .map(item => `
-      <div class="border-2 border-solid rounded-xl w-80  hover:scale-x-110 text-center">
+      <div class="border-2 border-solid rounded-xl w-80  hover:translate-y-1 text-center">
       <img class="w-full h-45 object-fit rounded-xl " src="${item.image}">
         <h3 class="italic font-semibold">${item.name}</h3>
         <p class="italic font-semibold">${item.price} DH</p>
