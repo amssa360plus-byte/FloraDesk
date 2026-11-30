@@ -15,7 +15,7 @@ async function getData() {
     const data = await res.json()
     allData = data.plants
     totalPage = Math.ceil(allData.length / limit)
-    showPage(1)                      
+    showPage(1)
   } catch (error) {
     console.error(error)
     list.innerHTML = "<p>Impossible de charger les données.</p>"
