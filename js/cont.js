@@ -6,9 +6,28 @@ async function cont() {
         }
         const data = await response.json()
         console.log(data)
+        let qu = 0
         for(let i = 0 ; i < data.plants.length ; i++){
-               console.log(i)
+               qu += 1
         }
+        console.log(qu)
+        const quntite = document.querySelector("#Quantité")
+        quntite.innerHTML = `<p class="font-bold text-center relative top-2" id="Quantité">Quantité globale ${qu}</p>`
+
+       let category = []
+        for(let i = 0 ; i < data.plants.length ; i++){
+            let category2 = data.plants[i].category
+            for( let j = 0 ; j < category2.length ; j++){
+                if(!category.includes(category2)){
+                    category.push(category2)
+                }
+            }
+        }
+        let totocategory = 0
+        for(let i = 0 ; i < category.length ; i++){
+            totocategory += 1 
+        }
+        console.log(totocategory)
     }
     catch(error){
           console.log(error)
