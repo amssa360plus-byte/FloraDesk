@@ -34,6 +34,7 @@ function render(items) {
   list.innerHTML = items
     .map(item => `
       <div class="border-2 border-solid rounded-xl w-80">
+      <img class="w-40 border-2 border-solid rounded-xl" src="${item.image}">
         <h3>${item.name}</h3>
         <p>${item.price} DH</p>
       </div>`)
