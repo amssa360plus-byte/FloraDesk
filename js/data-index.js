@@ -48,7 +48,10 @@ function render(items) {
       <img class="w-full h-45 object-fit rounded-xl " src="${item.image}">
         <h3 class="italic font-semibold">${item.name}</h3>
         <p class="italic font-semibold">${item.price} DH</p>
-        <p class="italic font-semibold">quantity: ${item.quantity}</p>
+        ${item.quantity == 0 
+          ? `<span class="italic font-semibold bg-red-600 rounded-xl  "> quantity: termine</span>`
+          : `<span> ${item.quantity}</span>`
+        }
       </div>`)
     .join("")
 }

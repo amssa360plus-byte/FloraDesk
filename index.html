@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="./js/data-index.js" defer></script>
     <script src="./js/cont.js" defer></script>
-    <script src="./js/meteo.js"></script>
+    <script src="./js/meteo.js" defer></script>
 
     <title>FloraDesk</title>
 </head>
@@ -18,13 +18,15 @@
             <div class="border border-solide bg-green w-70 h-10 rounded-xl"><img src="img/type-hierarchy-svgrepo-com.svg" alt=""><p class="font-bold text-center relative top-2" id="total">total de références : 0</p></div>
             <div class="border border-solide bg-green w-70 h-10 rounded-xl"><p class="font-bold text-center relative top-2" id="Quantité">Quantité globale 0</p></div>
             <div class="border border-solide bg-green w-70 h-10 rounded-xl"><p class="font-bold text-center relative top-2" id="money"> totale de l'inventaire: 0DH</p></div>
-        </div>
-        <div class="flex justify-center "><img class="w-20" src="img/weather-svgrepo-com (1).svg" alt="">
-        <h3 class="font-bolder text-2xl" id="C">C--</h3>
-        <h3 class="font-bolder relative top-10 right-8"id="city">city</h3>
-       </div>
-       <input type="text" name="" id="" class="w-80 border-2 border-solide rounded-xl h-10 relative left-130" placeholder="entre city">
-       <button class="bg-sky-500 hover:bg-sky-700 w-30 rounded-xl relative left-130 h-10 text-white" id="btnsearch">search</button>
+
+        <div class="border-2 border-solide bg-green w-50  h-10 rounded-xl flex justify-center ">
+        <img class="w-10" src="img/weather-svgrepo-com (1).svg" alt="">
+        <span class="font-bold text-center relative italic relative top-2" id="C">C--</span>
+        <span class="font-bold text-center relative italic relative top-2 left-2"id="city">city</span>
+        </div>  
+      
+       <input type="text" name="" id="ville" class="w-60 border-2 border-solide rounded-xl h-10 " placeholder="entre city">
+       <button class="bg-sky-500 hover:bg-sky-700 w-30 rounded-xlh-10 text-white rounded-xl relative right-2" id="btnsearch">search</button>
     </header>
     <main>
        <input id='serche' class="w-200 border-2 border-solide rounded-xl h-10 relative left-90 top-3 " placeholder="                                                                    entre what do you want searche">
