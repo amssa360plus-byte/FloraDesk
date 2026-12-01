@@ -107,7 +107,7 @@ export function render(items) {
 
     .map(item => `
       <div data-card class="border-2 border-solid rounded-xl w-80  h-90 hover:translate-y-1 text-center">
-      <img class="w-full h-45 object-fit rounded-xl " src="${item.image}">
+      <img class="w-full h-45 object-fit rounded-xl " id="imagesrc" src="${item.image}">
         <h3 class="italic font-semibold" id="nameproduct">${item.name}</h3>
         <p class="italic font-semibold" id="priceitems">${item.price} DH</p>
         <div id="quantityitems">
@@ -169,16 +169,23 @@ export function render(items) {
     const confirme_quntity = document.querySelector("#confirme_quntity")
     confirme_quntity.addEventListener("click", ()=>{
       const inputquntity = document.querySelector("#inputdir")
-      const inputquntity2 = inputquntity.value.trim
-      const quantityitems = card.querySelector("#quantityitems")
-      quantityitems.innerHTML = `<div id="quantityitems">
-        ${inputquntity2 == 0
-        ? `<span class="italic font-semibold bg-red-300 rounded-xl"> quantity: termine</span>`
-        : `<span class="italic font-semibold bg-green-300 rounded-xl"> quantity : ${inputquntity2}</span>`
-      }
-      </div>`
+      const inputquntity2 = inputquntity.value.trim()
+
+const quantityitems = card.querySelector("#quantityitems")
+
+quantityitems.innerHTML = inputquntity2 == 0
+  ? `<span class="italic font-semibold bg-red-300 rounded-xl">quantity: termine</span>`
+  : `<span class="italic font-semibold bg-green-300 rounded-xl">quantity: ${inputquntity2}</span>`
     })
     
+      const confirme_image = document.querySelector("#confirme_image")
+      confirme_image.addEventListener("click",(e)=>{
+        const inputimage = document.querySelector("#inputimage")
+        const imagesrc = card.querySelector("#imagesrc")
+        const imagesrc2 = inputimage.value.trim()
+        console.log("test")
+        imagesrc.src = imagesrc2
+      })
 
     const exitmodification = document.querySelector("#exitmodification")
     exitmodification.addEventListener("click", (e)=>{
