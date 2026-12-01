@@ -1,0 +1,70 @@
+const list = document.querySelector("#list")
+const pagination = document.querySelector("#pagination")
+
+let page = 1
+const limit = 20
+let totalPage = 1
+let allData = []
+let searchValue = ""
+
+async function getData() {
+  try {
+    const res = await fetch("./data/data.json")
+    if (!res.ok) {
+      throw new Error("Erreur HTTP " + res.status)
+    }
+    const data = await res.json()
+    allData = data.plants
+    totalPage = Math.ceil(allData.length / limit)
+
+    const searcheInput = document.querySelector("#serche")
+    searcheInput.addEventListener("input", (e)=>{
+      searchValue = e.target.value.toLowerCase()
+      const result = allData.filter(se=> se.name.toLowerCase().includes(searchValue))
+      totalPage = Math.ceil(result.length / limit)
+      const item = result.slice(0, limit)
+       render(item)
+      console.log(result)
+    })
+    showPage(1)
+  } catch (error) {
+    console.error(error)
+    list.innerHTML = "<p>Impossible de charger les données.</p>"
+  }
+}
+
+function showPage(p) {
+  page = p
+  const start = (p - 1) * limit
+  const items = allData.slice(start, start + limit)
+  render(items)
+  renderButtons()
+}
+
+function render(items) {
+  list.innerHTML = items
+    .map(item => `
+      <div class="border-2 border-solid rounded-xl w-80  hover:translate-y-1 text-center">
+      <img class="w-full h-45 object-fit rounded-xl " src="${item.image}">
+        <h3 class="italic font-semibold">${item.name}</h3>
+        <p class="italic font-semibold">${item.price} DH</p>
+        ${item.quantity == 0 
+          ? `<span class="italic font-semibold bg-red-600 rounded-xl  "> quantity: termine</span>`
+          : `<span> ${item.quantity}</span>`
+        }
+      </div>`)
+    .join("")
+}
+
+function renderButtons() {
+  pagination.innerHTML = ""
+  for (let i = 1; i <= totalPage; i++) {
+    const btn = document.createElement("button")
+    btn.textContent = i
+    if (i === page) btn.classList.add("active")
+    btn.addEventListener("click", () => showPage(i))
+    pagination.appendChild(btn)
+  }
+}
+
+getData()
