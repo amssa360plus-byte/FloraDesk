@@ -8,6 +8,7 @@
     <script src="./js/data-index.js" defer></script>
     <script src="./js/cont.js" defer></script>
     <script src="./js/meteo.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <title>FloraDesk</title>
 </head>
@@ -24,12 +25,18 @@
         <span class="font-bold text-center relative italic relative top-2" id="C">C--</span>
         <span class="font-bold text-center relative italic relative top-2 left-2"id="city">city</span>
         </div>  
-      
        <input type="text" name="" id="ville" class="w-60 border-2 border-solide rounded-xl h-10 " placeholder="entre city">
        <button class="bg-sky-500 hover:bg-sky-700 w-30 rounded-xlh-10 text-white rounded-xl relative right-2" id="btnsearch">search</button>
     </header>
     <main>
        <input id='serche' class="w-200 border-2 border-solide rounded-xl h-10 relative left-90 top-3 " placeholder="                                                                    entre what do you want searche">
+        <select class="relative left-90 border-2 rounded-xl h-10 top-2.5" id="select">
+            <option value="">select</option>
+            <option value="A-Z">A-Z</option>
+            <option value="Z-A">Z-A</option>
+            <option value="decroissant">decroissant</option>
+            <option value="croissant">croissant</option>
+        </select>
        <div id="list" class=".card"></div>
        <div id="pagination"></div>
                

@@ -15,6 +15,37 @@ async function getData() {
     }
     const data = await res.json()
     allData = data.plants
+   const a_Z = document.querySelector("#select");
+
+a_Z.addEventListener("change", (e) => {
+    const value = e.target.value;
+
+    if (value === "A-Z") {
+        let result = allData.sort((a, b) => a.name.localeCompare(b.name));
+      const item = result.slice(0, limit)
+       render(item)
+    }
+
+    else if (value === "Z-A") {
+       let result = allData.sort((a, b) => b.name.localeCompare(a.name));
+      const item = result.slice(0, limit)
+       render(item)
+    }
+    else if(value === "decroissant"){
+      let result = allData.sort((a, b)=>b.price - a.price)
+      const item = result.slice(0, limit)
+      render(item)
+    }
+    else if( value === "croissant"){
+      let result = allData.sort((a, b)=>a.price - b.price)
+      const item = result.slice(0, limit)
+      render(item)
+    }
+  
+})
+      
+    
+
     totalPage = Math.ceil(allData.length / limit)
 
     const searcheInput = document.querySelector("#serche")
@@ -49,9 +80,11 @@ function render(items) {
         <h3 class="italic font-semibold">${item.name}</h3>
         <p class="italic font-semibold">${item.price} DH</p>
         ${item.quantity == 0 
-          ? `<span class="italic font-semibold bg-red-600 rounded-xl  "> quantity: termine</span>`
-          : `<span> ${item.quantity}</span>`
+          ? `<span class="italic font-semibold bg-red-600 rounded-xl"> quantity: termine</span>`
+          : `<span class="italic font-semibold bg-green-600 rounded-xl"> quantity : ${item.quantity}</span>`
         }
+        <a><i class="fa-solid fa-trash" style="color: rgb(0, 0, 0);"></i></a>
+        <a><i class="fa-solid fa-pen"></i></a>
       </div>`)
     .join("")
 }
