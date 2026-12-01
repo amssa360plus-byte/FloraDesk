@@ -1,3 +1,4 @@
+// import {render } from "./js/data-index.js";
 async function cont() {
     try{
         const response = await fetch("./data/data.json")
@@ -9,7 +10,7 @@ async function cont() {
         let qu = 0
         for(let i = 0 ; i < data.plants.length ; i++){
                qu += 1
-        }
+        } 
         console.log(qu)
         const quntite = document.querySelector("#Quantité")
         quntite.innerHTML = `<p class="font-bold text-center italic" id="Quantité">Quantité globale ${qu}</p>`
@@ -32,11 +33,19 @@ async function cont() {
 
         let money = 0
         for(let i = 0 ; i < data.plants.length ; i ++){
-            let argent = data.plants[i].price
+            let argent = data.plants[i].price 
             money += argent
         }
         const moneyp = document.querySelector("#money")
-        moneyp.innerHTML = `<p class="font-bold text-center relative italic" id="money"> totale de l'inventaire: ${money}DH</p>`        
+        moneyp.innerHTML = `<p class="font-bold text-center relative italic" id="money"> totale de l'inventaire: ${money * totocategory }DH</p>` 
+
+        const selectcatogry =document.querySelector("#selectcatogry")
+        for(let i = 0 ;i < category.length ; i++){
+             selectcatogry.innerHTML += `<option value="${category[i]}">${category[i]}</option>`
+         
+        }           
+        console.log(category)
+
     }
     catch(error){
           console.log(error)

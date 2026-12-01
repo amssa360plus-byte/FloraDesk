@@ -7,7 +7,7 @@ let totalPage = 1
 let allData = []
 let searchValue = ""
 
-async function getData() {
+export async function getData() {
   try {
     const res = await fetch("./data/data.json")
     if (!res.ok) {
@@ -43,6 +43,36 @@ a_Z.addEventListener("change", (e) => {
     }
   
 })
+const selectcatogry = document.querySelector("#selectcatogry")
+selectcatogry.addEventListener("change", (e)=>{
+    const value = e.target.value;
+    if(value === "Aromatique"){
+            const result = allData.filter(se => se.category.includes(value))
+            const item = result.slice(0, limit)
+            render(item)
+    }
+    else if(value === "Plante d'intérieur"){
+      const result= allData.filter(se=>se.category.includes(value))
+      const item = result.slice(0, limit)
+      render(item)
+    }
+
+    else if(value === "Arbre fruitier"){
+      const result = allData.filter(se=> se.category.includes(value ))
+      const item = result.slice(0, limit)
+      render(item)
+    }
+    else if(value === "Succulente"){
+      const result = allData.filter(se=> se.category.includes(value))
+      const item = result.slice(0, limit)
+      render(item)
+    }
+    else if(value === "Plante ornementale"){
+      const result = allData.filter(se=> se.category.includes(value))
+      const item = result.slice(0, limit)
+      render(item)
+    }
+})
       
     
 
@@ -72,7 +102,7 @@ function showPage(p) {
   renderButtons()
 }
 
-function render(items) {
+export function render(items) {
   list.innerHTML = items
     .map(item => `
       <div class="border-2 border-solid rounded-xl w-80  hover:translate-y-1 text-center">
@@ -83,8 +113,10 @@ function render(items) {
           ? `<span class="italic font-semibold bg-red-600 rounded-xl"> quantity: termine</span>`
           : `<span class="italic font-semibold bg-green-600 rounded-xl"> quantity : ${item.quantity}</span>`
         }
+        <div>
         <a><i class="fa-solid fa-trash" style="color: rgb(0, 0, 0);"></i></a>
         <a><i class="fa-solid fa-pen"></i></a>
+        </div>
       </div>`)
     .join("")
 }
