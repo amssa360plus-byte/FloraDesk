@@ -28,4 +28,8 @@
   #pagination button:focus-visible { outline: 3px solid #1d2433;
      outline-offset: 2px; 
     }
-
+#list {
+         grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+         justify-items: center;
+        }
+#list > [data-card] { max-width: 100%; }
