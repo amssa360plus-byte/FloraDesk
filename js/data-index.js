@@ -108,15 +108,15 @@ export function render(items) {
     .map(item => `
       <div data-card class="border-2 border-solid rounded-xl w-80  h-90 hover:translate-y-1 text-center">
       <img class="w-full h-45 object-fit rounded-xl " src="${item.image}">
-        <h3 class="italic font-semibold">${item.name}</h3>
-        <p class="italic font-semibold">${item.price} DH</p>
+        <h3 class="italic font-semibold" id="nameproduct">${item.name}</h3>
+        <p class="italic font-semibold" id="priceitems">${item.price} DH</p>
         ${item.quantity == 0
         ? `<span class="italic font-semibold bg-red-300 rounded-xl"> quantity: termine</span>`
         : `<span class="italic font-semibold bg-green-300 rounded-xl"> quantity : ${item.quantity}</span>`
       }
         <div>
         <div><button data-action = "delete" id="btndelete"class="w-70 border-2 bg-red-200 rounded-md hover:bg-red-600 relative top-3" data-id=${items.id}><i class="fa-solid fa-trash" style="color: rgb(0, 0, 0);"></i>Delete</button></div>
-        <div><button class="w-70 border-2 bg-green-500 rounded-md hover:bg-green-800 text-black relative top-5"><i class="fa-solid fa-pen"></i>modification</button></div>
+        <div><button data-action = "modal" id=""btnMo class="w-70 border-2 bg-green-500 rounded-md hover:bg-green-800 text-black relative top-5 id=${items.id}"><i class="fa-solid fa-pen"></i>modification</button></div>
         </div>
       </div>` )
 
@@ -130,6 +130,43 @@ export function render(items) {
     }
 
     btn.closest("[data-card]").remove()
+
+    
+  })
+  list.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action='modal']")
+    if (!btn) return
+
+    if (!confirm("modification cette plante ?")) {
+      return
+    }
+
+    const modificationb_btn = document.querySelector("#modificationb_btn")
+    modificationb_btn.classList.remove("hidden")
+
+    const confirme_title = document.querySelector("#confirme_title")
+    confirme_title.addEventListener("click", (e)=>{
+      const inputtitle = document.querySelector("#inputtitle")
+      const newtitle = inputtitle.value.trim()
+      console.log(newtitle)
+      const nameproduct= document.querySelector("#nameproduct")
+      nameproduct.textContent  = newtitle
+    })
+
+    const confirme_price = document.querySelector("#confirme_price")
+    confirme_price.addEventListener("click", (e)=>{
+      const inputprice = document.querySelector("#inputprice")
+      const inputprice2 = inputprice.value.trim()
+      const priceitems = document.querySelector("#priceitems")
+      priceitems.textContent = inputprice2
+
+    })
+
+    const exitmodification = document.querySelector("#exitmodification")
+    exitmodification.addEventListener("click", (e)=>{
+      modificationb_btn.classList.add("hidden")
+    })
+    
   })
 
 }
