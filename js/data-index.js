@@ -7,7 +7,7 @@ let totalPage = 1
 let allData = []
 let searchValue = ""
 
-async function getData() {
+export async function getData() {
   try {
     const res = await fetch("./data/data.json")
     if (!res.ok) {
@@ -15,6 +15,67 @@ async function getData() {
     }
     const data = await res.json()
     allData = data.plants
+   const a_Z = document.querySelector("#select");
+
+a_Z.addEventListener("change", (e) => {
+    const value = e.target.value;
+
+    if (value === "A-Z") {
+        let result = allData.sort((a, b) => a.name.localeCompare(b.name));
+      const item = result.slice(0, limit)
+       render(item)
+    }
+
+    else if (value === "Z-A") {
+       let result = allData.sort((a, b) => b.name.localeCompare(a.name));
+      const item = result.slice(0, limit)
+       render(item)
+    }
+    else if(value === "decroissant"){
+      let result = allData.sort((a, b)=>b.price - a.price)
+      const item = result.slice(0, limit)
+      render(item)
+    }
+    else if( value === "croissant"){
+      let result = allData.sort((a, b)=>a.price - b.price)
+      const item = result.slice(0, limit)
+      render(item)
+    }
+  
+})
+const selectcatogry = document.querySelector("#selectcatogry")
+selectcatogry.addEventListener("change", (e)=>{
+    const value = e.target.value;
+    if(value === "Aromatique"){
+            const result = allData.filter(se => se.category.includes(value))
+            const item = result.slice(0, limit)
+            render(item)
+    }
+    else if(value === "Plante d'intérieur"){
+      const result= allData.filter(se=>se.category.includes(value))
+      const item = result.slice(0, limit)
+      render(item)
+    }
+
+    else if(value === "Arbre fruitier"){
+      const result = allData.filter(se=> se.category.includes(value ))
+      const item = result.slice(0, limit)
+      render(item)
+    }
+    else if(value === "Succulente"){
+      const result = allData.filter(se=> se.category.includes(value))
+      const item = result.slice(0, limit)
+      render(item)
+    }
+    else if(value === "Plante ornementale"){
+      const result = allData.filter(se=> se.category.includes(value))
+      const item = result.slice(0, limit)
+      render(item)
+    }
+})
+      
+    
+
     totalPage = Math.ceil(allData.length / limit)
 
     const searcheInput = document.querySelector("#serche")
@@ -41,7 +102,7 @@ function showPage(p) {
   renderButtons()
 }
 
-function render(items) {
+export function render(items) {
   list.innerHTML = items
     .map(item => `
       <div class="border-2 border-solid rounded-xl w-80  hover:translate-y-1 text-center">
@@ -49,9 +110,13 @@ function render(items) {
         <h3 class="italic font-semibold">${item.name}</h3>
         <p class="italic font-semibold">${item.price} DH</p>
         ${item.quantity == 0 
-          ? `<span class="italic font-semibold bg-red-600 rounded-xl  "> quantity: termine</span>`
-          : `<span> ${item.quantity}</span>`
+          ? `<span class="italic font-semibold bg-red-600 rounded-xl"> quantity: termine</span>`
+          : `<span class="italic font-semibold bg-green-600 rounded-xl"> quantity : ${item.quantity}</span>`
         }
+        <div>
+        <a><i class="fa-solid fa-trash" style="color: rgb(0, 0, 0);"></i></a>
+        <a><i class="fa-solid fa-pen"></i></a>
+        </div>
       </div>`)
     .join("")
 }

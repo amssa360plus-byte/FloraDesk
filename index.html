@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="style.css">
-    <script src="./js/data-index.js" defer></script>
-    <script src="./js/cont.js" defer></script>
-    <script src="./js/meteo.js" defer></script>
+    <script src="./js/data-index.js" defer type="module"></script>
+    <script src="./js/cont.js" defer type="module"></script>
+    <script src="./js/meteo.js" defer type="module"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <title>FloraDesk</title>
 </head>
@@ -24,15 +25,38 @@
         <span class="font-bold text-center relative italic relative top-2" id="C">C--</span>
         <span class="font-bold text-center relative italic relative top-2 left-2"id="city">city</span>
         </div>  
-      
        <input type="text" name="" id="ville" class="w-60 border-2 border-solide rounded-xl h-10 " placeholder="entre city">
        <button class="bg-sky-500 hover:bg-sky-700 w-30 rounded-xlh-10 text-white rounded-xl relative right-2" id="btnsearch">search</button>
     </header>
     <main>
        <input id='serche' class="w-200 border-2 border-solide rounded-xl h-10 relative left-90 top-3 " placeholder="                                                                    entre what do you want searche">
+        <select class="relative left-90 border-2 rounded-xl h-10 top-2.5" id="select">
+            <option value="">select</option>
+            <option value="A-Z">A-Z</option>
+            <option value="Z-A">Z-A</option>
+            <option value="decroissant">decroissant</option>
+            <option value="croissant">croissant</option>
+            
+        </select>
+        <select class="relative left-90 border-2 rounded-xl h-10 top-2.5" id="selectcatogry">
+            <option>tri</option>
+        </select>
        <div id="list" class=".card"></div>
        <div id="pagination"></div>
                
     </main>
+    
+
+<footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
+    <div class="w-full max-w-screen-xl mx-auto p-4 md:py-8">
+        <div class="sm:flex sm:items-center sm:justify-between">
+                <img src="img/Duck-ai-image-2026-11-30-11-07-removebg-preview.png" class="w-20" alt="FloraDesk Logo" />
+                <span class="text-heading self-center text-2xl font-semibold whitespace-nowrap">FloraDesk</span>
+            </a>
+           
+        <hr class="my-6 border-default sm:mx-auto lg:my-8" />
+        <span class="block text-sm text-body sm:text-center">© 2026 FloraDesk™</a> YOUCODE</span>
+    </div>
+</footer>
 </body>
 </html>
