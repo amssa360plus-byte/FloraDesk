@@ -1,62 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="style.css">
+    
     <script src="./js/data-index.js" defer type="module"></script>
     <script src="./js/cont.js" defer type="module"></script>
     <script src="./js/meteo.js" defer type="module"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="./js/Ajouter.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <title>FloraDesk</title>
 </head>
-<body >
-    <header>
-        <a class="flex justify-center"><img class="w-30 flex justify-center" src="img/Duck-ai-image-2026-11-30-11-07-removebg-preview.png" alt="lilis"></a>
-        <div class="flex justify-center gap-3">
-            <div class="border border-solide bg-green w-70 h-10 rounded-xl"><img src="img/type-hierarchy-svgrepo-com.svg" alt=""><p class="font-bold text-center relative top-2" id="total">total de références : 0</p></div>
-            <div class="border border-solide bg-green w-70 h-10 rounded-xl"><p class="font-bold text-center relative top-2" id="Quantité">Quantité globale 0</p></div>
-            <div class="border border-solide bg-green w-70 h-10 rounded-xl"><p class="font-bold text-center relative top-2" id="money"> totale de l'inventaire: 0DH</p></div>
 
-        <div class="border-2 border-solide bg-green w-50  h-10 rounded-xl flex justify-center ">
-        <img class="w-10" src="img/weather-svgrepo-com (1).svg" alt="">
-        <span class="font-bold text-center relative italic relative top-2" id="C">C--</span>
-        <span class="font-bold text-center relative italic relative top-2 left-2"id="city">city</span>
-        </div>  
-       <input type="text" name="" id="ville" class="w-60 border-2 border-solide rounded-xl h-10 " placeholder="entre city">
-       <button class="bg-sky-500 hover:bg-sky-700 w-30 rounded-xlh-10 text-white rounded-xl relative right-2" id="btnsearch">search</button>
+<body>
+    <header class="px-3">
+        <a class="flex justify-center"><img class="w-30 flex justify-center"
+                src="img/Duck-ai-image-2026-11-30-11-07-removebg-preview.png" alt="lilis"></a>
+        <div class="flex flex-wrap justify-center gap-3">
+            <div class="border border-solide bg-green w-full sm:w-70 h-10 rounded-xl"><img
+                    src="img/type-hierarchy-svgrepo-com.svg" alt="">
+                <p class="font-bold text-center relative top-2" id="total">total de références : 0</p>
+            </div>
+            <div class="border border-solide bg-green w-full sm:w-70 h-10 rounded-xl">
+                <p class="font-bold text-center relative top-2" id="Quantité">Quantité globale 0</p>
+            </div>
+            <div class="border border-solide bg-green w-full sm:w-70 h-10 rounded-xl">
+                <p class="font-bold text-center relative top-2" id="money"> totale de l'inventaire: 0DH</p>
+            </div>
+
+            <div class="border-2 border-solide bg-green w-full sm:w-50 h-10 rounded-xl flex justify-center ">
+                <img class="w-10" src="img/weather-svgrepo-com (1).svg" alt="">
+                <span class="font-bold text-center relative italic relative top-2" id="C">C--</span>
+                <span class="font-bold text-center relative italic relative top-2 left-2" id="city">city</span>
+            </div>
+            <input type="text" name="" id="ville" class="w-full sm:w-60 border-2 border-solide rounded-xl h-10 "
+                placeholder="entre city">
+            <button class="bg-sky-500 hover:bg-sky-700 w-full sm:w-30 h-10 text-white rounded-xl"
+                id="btnsearch">search</button>
+        </div>
     </header>
-    <main>
-       <input id='serche' class="w-200 border-2 border-solide rounded-xl h-10 relative left-90 top-3 " placeholder="                                                                    entre what do you want searche">
-        <select class="relative left-90 border-2 rounded-xl h-10 top-2.5" id="select">
-            <option value="">select</option>
-            <option value="A-Z">A-Z</option>
-            <option value="Z-A">Z-A</option>
-            <option value="decroissant">decroissant</option>
-            <option value="croissant">croissant</option>
-            
-        </select>
-        <select class="relative left-90 border-2 rounded-xl h-10 top-2.5" id="selectcatogry">
-            <option>tri</option>
-        </select>
-       <div id="list" class=".card"></div>
-       <div id="pagination"></div>
-               
-    </main>
-    
+    <main class="px-3">
+        <div class="mt-3 flex flex-col gap-2 lg:flex-row lg:items-center">
+            <input id='serche' class="w-full lg:flex-1 border-2 border-solide rounded-xl h-10 text-center"
+                placeholder="entre what do you want searche">
+            <select class="w-full lg:w-auto border-2 rounded-xl h-10" id="select">
+                <option value="">select</option>
+                <option value="A-Z">A-Z</option>
+                <option value="Z-A">Z-A</option>
+                <option value="decroissant">decroissant</option>
+                <option value="croissant">croissant</option>
 
-<footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
-    <div class="w-full max-w-screen-xl mx-auto p-4 md:py-8">
-        <div class="sm:flex sm:items-center sm:justify-between">
+            </select>
+            <select class="w-full lg:w-auto border-2 rounded-xl h-10" id="selectcatogry">
+                <option>tri</option>
+            </select>
+            <button id="add-btn" type="button"
+                class="w-full lg:w-auto h-10 px-4 rounded-xl bg-green-800 hover:bg-green-600 text-white cursor-pointer">
+                <i class="fa-solid fa-plus"></i> Ajouter
+            </button>
+        </div>
+        <div id="list"></div>
+        <div id="pagination"></div>
+
+        <!-- modal modification -->
+        <div class="fixed inset-0 z-50 items-center justify-items-end bg-black/80 hidden" id="modificationb_btn">
+            <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3">
+                <div class="block w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-xl border-2 border-green-800 bg-white p-4 sm:p-6 text-black">
+                    <a id="exitmodification"><i class="fa-solid fa-circle-xmark"
+                            style="color: rgb(2, 77, 5);"></i></a>
+                    <h5 class="mb-3 text-2xl font-semibold leading-8 text-green-800">
+                        || modification ||
+                    </h5>
+                    <p class="text-gray-600">
+                        modification title plants
+                    </p>
+                    <input type="text" placeholder="  entre title do you want "
+                        class="w-40 sm:w-auto border-4 border-green-800 rounded-xl" id="inputtitle">
+                    <button class="border-4 border-green-800 rounded-xl bg-green-800 w-20 hover:bg-green-600"
+                        id="confirme_title">confirme</button>
+                    <p class="text-gray-600">
+                        modification price
+                    </p>
+                    <input type="text" placeholder="  entre new price  " class="w-40 sm:w-auto border-4 border-green-800 rounded-xl"
+                        id="inputprice">
+                    <button class="border-4 border-green-800 rounded-xl bg-green-800 w-20 hover:bg-green-600"
+                        id="confirme_price">confirme</button>
+                    <p class="text-gray-600">
+                        modification quntity
+                    </p>
+                    <input type="text" placeholder="  entre quntity   "
+                        class="w-40 sm:w-auto border-4 border-green-800 rounded-xl" id="inputdir">
+                    <button class="border-4 border-green-800 rounded-xl bg-green-800 w-20 hover:bg-green-600"
+                        id="confirme_quntity">confirme</button>
+                    <p class="text-gray-600">
+                        image
+                    </p>
+                    <input type="text" placeholder="  entre link image " class="w-40 sm:w-auto border-4 border-green-800 rounded-xl"
+                        id="inputimage">
+                    <button class="border-4 border-green-800 rounded-xl bg-green-800 w-20 hover:bg-green-600"
+                        id="confirme_image">confirme</button>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- modal add cart  -->
+        <div class="modal-popup" id="modal-popupd_add">
+            </div>
+        </div>
+        <div class="fixed inset-0 z-50 items-center justify-items-end bg-black/80 hidden" id="addplants">
+            <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/80">
+                <div class="block w-full max-w-sm rounded-xl border-2 border-green-800 bg-white p-6 text-black"
+                    class="allinput">
+                    <a id="exitdadd"><i class="fa-solid fa-circle-xmark" style="color: rgb(3, 59, 6);"></i></a>
+                    <h5 class="mb-3 text-2xl font-semibold leading-8 text-green-800 flex justify-center">
+                        Ajouter plants
+                    </h5>
+                    <p class="text-gray-600 flex justify-center">
+                        name plant
+                    </p>
+                    <input type="text" placeholder="   entre name plants"
+                        class="border-4 border-green-800 rounded-xl w-[350px]" id="inputNamecatorogry">
+                    <p class="text-gray-600 flex justify-center">
+                        category
+                    </p>
+                    <input type="text" placeholder="   entre name category"
+                        class="border-4 border-green-800 rounded-xl  w-[350px]" id="inputcatocry">
+                    <p class="text-gray-600 flex justify-center">
+                        quantity
+                    </p>
+                    <input type="text" placeholder="   entre quantity" class="border-4 border-green-800 rounded-xl  w-[350px]"
+                        id="inputquantity">
+                    <p class="text-gray-600 flex justify-center">
+                        price
+                    </p>
+                    <input type="text" placeholder="   entre price"
+                        class="border-4 border-green-800 rounded-xl  w-[350px]" id="inputprice ">
+                    <p class="text-gray-600 flex justify-center">
+                    <p class="text-gray-600 flex justify-center">
+                        image
+                    </p>
+                    <input type="text" placeholder="   entre link image EX: https:/example.com"
+                        class="border-4 border-green-800 rounded-xl  w-[350px]" id="inputimage01">
+                   
+                    <button
+                        class="border border-green-800 rounded-xl bg-green-800 w-87 h-10 relative top-3 hover:bg-green-500" id="confirmed_add">DONE</button>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </main>
+
+
+    <footer class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4">
+        <div class="w-full max-w-screen-xl mx-auto p-4 md:py-8">
+            <div class="flex flex-col items-center gap-3 sm:flex sm:flex-row sm:items-center sm:justify-between">
                 <img src="img/Duck-ai-image-2026-11-30-11-07-removebg-preview.png" class="w-20" alt="FloraDesk Logo" />
                 <span class="text-heading self-center text-2xl font-semibold whitespace-nowrap">FloraDesk</span>
-            </a>
-           
-        <hr class="my-6 border-default sm:mx-auto lg:my-8" />
-        <span class="block text-sm text-body sm:text-center">© 2026 FloraDesk™</a> YOUCODE</span>
-    </div>
-</footer>
+
+                <hr class="my-6 border-default sm:mx-auto lg:my-8" />
+                <span class="block text-sm text-body sm:text-center">© 2026 FloraDesk™ YOUCODE</span>
+            </div>
+        </div>
+    </footer>
 </body>
+
 </html>
