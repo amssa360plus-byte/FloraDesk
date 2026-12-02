@@ -1,10 +1,11 @@
+import { updateKpis } from "./cont.js"  
 const list = document.querySelector("#list")
 const pagination = document.querySelector("#pagination")
 
 let page = 1
 const limit = 20
 let totalPage = 1
-let allData = []
+export let allData = []
 let searchValue = ""
 
 export async function getData() {
@@ -16,70 +17,6 @@ export async function getData() {
     const data = await res.json()
     allData = data.plants
 
-
-    const add_btn = document.getElementById("add-btn")
-  const addplants = document.querySelector("#addplants")
-    add_btn.addEventListener("click", (e)=>{
-      console.log("TO TO TO MAXVER")
-      if(!confirm("Voulez-vous ajouter ?")){
-        return
-      }
-      addplants.classList.remove("hidden")
-
-    //   button confrmation
-    const confirmed_add = document.querySelector("#confirmed_add")
-    confirmed_add.addEventListener("click", (e)=>{
-          //   inputs 
-      const inputNamecatorogry = document.querySelector("#inputNamecatorogry")
-      const inputNamecatorogry2 = inputNamecatorogry.value.trim()
-      const  inputcatocry = document.querySelector("#inputcatocry")
-      const inputcatocry2 = inputcatocry.value.trim()
-      const inputquantity = document.querySelector("#inputquantity")
-      const inputquantity2 = inputquantity.value.trim()
-      const inputprice = document.querySelector("#inputpricee")
-      const inputprice2 = inputprice.value.trim()
-      const inputimage01 = document.querySelector("#inputimage01")
-      const inputimage2 =  inputimage01.value.trim()
-        
-      if (!inputNamecatorogry2 || !inputcatocry2 || !inputquantity2 || !inputprice2 || !inputimage2) {
-        alert("Remplir tous les champs")
-        return
-      }
-
-      // object
-      const newPlant = {
-        id: `plt-${allData.length + 1}`,
-        name: inputNamecatorogry2,
-        category: inputcatocry2,
-        quantity: Number(inputquantity2),
-        price: Number(inputprice2),
-        image: inputimage2
-      }
-
-      // ajouter
-      allData.push(newPlant)
-
-      totalPage = Math.ceil(allData.length / limit)
-
-      showPage(totalPage)
-
-      inputNamecatorogry.value = ""
-      inputcatocry.value = ""
-      inputquantity.value = ""
-      inputprice.value = ""
-      inputimage01.value = ""
-
-      addplants.classList.add("hidden") 
-    
-    })
-
-
-      
-    })
-    const exitdadd = document.querySelector("#exitdadd")
-    exitdadd.addEventListener("click", (e)=>{
-      addplants.classList.add("hidden")
-    })
     const a_Z = document.querySelector("#select");
 
     a_Z.addEventListener("change", (e) => {
@@ -160,11 +97,12 @@ export async function getData() {
 }
 
 function showPage(p) {
-  page = p
+   page = p
   const start = (p - 1) * limit
   const items = allData.slice(start, start + limit)
   render(items)
   renderButtons()
+  updateKpis(allData)
 }
 
 export function render(items) {
@@ -182,7 +120,7 @@ export function render(items) {
       }
       </div>
         <div>
-        <div><button data-action = "delete" id="btndelete"class="w-70 border-2 bg-red-200 rounded-md hover:bg-red-600 relative top-3" data-id=${items.id}><i class="fa-solid fa-trash" style="color: rgb(0, 0, 0);"></i>Delete</button></div>
+        <div><button data-action = "delete" id="btndelete"class="w-70 border-2 bg-red-200 rounded-md hover:bg-red-600 relative top-3" data-id="${item.id}"><i class="fa-solid fa-trash" style="color: rgb(0, 0, 0);"></i>Delete</button></div>
         <div><button data-action = "modal" id=""btnMo class="w-70 border-2 bg-green-500 rounded-md hover:bg-green-800 text-black relative top-5 id=${items.id}"><i class="fa-solid fa-pen"></i>modification</button></div>
         </div>
       </div>` )
@@ -201,6 +139,60 @@ function renderButtons() {
   }
 }
 
-getData()
+const add_btn = document.getElementById("add-btn")
+const addplants = document.querySelector("#addplants")
+const confirmed_add = document.querySelector("#confirmed_add")
+const exitdadd = document.querySelector("#exitdadd")
 
-console.log(allData)
+add_btn.addEventListener("click", () => {
+  if (!confirm("Voulez-vous ajouter ?")) return
+  addplants.classList.remove("hidden")
+})
+
+confirmed_add.addEventListener("click", () => {
+  const inputNamecatorogry = document.querySelector("#inputNamecatorogry")
+  const inputcatocry = document.querySelector("#inputcatocry")
+  const inputquantity = document.querySelector("#inputquantity")
+  const inputprice = document.querySelector("#inputpricee")
+  const inputimage01 = document.querySelector("#inputimage01")
+
+  const name = inputNamecatorogry.value.trim()
+  const category = inputcatocry.value.trim()
+  const quantity = inputquantity.value.trim()
+  const price = inputprice.value.trim()
+  const image = inputimage01.value.trim()
+
+  if (!name || !category || !quantity || !price) {
+    alert("Remplir nom, catégorie, quantité et prix")
+    return
+  }
+  if (!/^[A-Za-zÀ-ÿ' -]{2,50}$/.test(name)) { alert("Nom invalide"); return }
+  if (!/^(0|[1-9]\d{0,4})$/.test(quantity)) { alert("Quantité invalide"); return }
+  if (!/^\d{1,6}(\.\d{1,2})?$/.test(price)) { alert("Prix invalide"); return }
+  if (!/^$|^https?:\/\/\S+$/i.test(image)) { alert("URL image invalide"); return }
+
+  allData.push({
+    id: "plt-" + Date.now(),
+    name,
+    category,
+    quantity: Number(quantity),
+    price: Number(price),
+    image: image || "img/Duck-ai-image-2026-11-30-11-07-removebg-preview.png"
+  })
+
+  totalPage = Math.ceil(allData.length / limit)
+  showPage(totalPage)
+
+  inputNamecatorogry.value = ""
+  inputcatocry.value = ""
+  inputquantity.value = ""
+  inputprice.value = ""
+  inputimage01.value = ""
+  addplants.classList.add("hidden")
+})
+
+exitdadd.addEventListener("click", () => {
+  addplants.classList.add("hidden")
+})
+
+getData()

@@ -1,54 +1,34 @@
-// import {render } from "./js/data-index.js";
-async function cont() {
-    try{
+export function updateKpis(plants) {
+    const totalRefs = plants.length
+    const totalQty = plants.reduce((sum, p) => sum + p.quantity, 0)
+    const totalValue = plants.reduce((sum, p) => sum + p.quantity * p.price, 0)
+
+    const total = document.querySelector("#total")
+    total.innerHTML = `<p class="font-bold text-center italic" id="total">total de références : ${totalRefs}</p>`
+
+    const quntite = document.querySelector("#Quantité")
+    quntite.innerHTML = `<p class="font-bold text-center italic" id="Quantité">Quantité globale ${totalQty}</p>`
+
+    const moneyp = document.querySelector("#money")
+    moneyp.innerHTML = `<p class="font-bold text-center relative italic" id="money"> totale de l'inventaire: ${totalValue.toLocaleString("fr-FR")}DH</p>`
+}
+
+async function fillCategories() {
+    try {
         const response = await fetch("./data/data.json")
-        if(!response.ok){
+        if (!response.ok) {
             throw new Error("error" + response.status)
         }
         const data = await response.json()
-        console.log(data)
-        let qu = 0
-        for(let i = 0 ; i < data.plants.length ; i++){
-               qu += 1
-        } 
-        console.log(qu)
-        const quntite = document.querySelector("#Quantité")
-        quntite.innerHTML = `<p class="font-bold text-center italic" id="Quantité">Quantité globale ${qu}</p>`
+        const categories = [...new Set(data.plants.map(p => p.category))]
 
-       let category = []
-        for(let i = 0 ; i < data.plants.length ; i++){
-            let category2 = data.plants[i].category
-            for( let j = 0 ; j < category2.length ; j++){
-                if(!category.includes(category2)){
-                    category.push(category2)
-                }
-            }
-        }
-        let totocategory = 0
-        for(let i = 0 ; i < category.length ; i++){
-            totocategory += 1 
-        }
-        const total = document.querySelector("#total")
-        total.innerHTML =   `<p class="font-bold text-center italic" id="total">total de références : ${totocategory}</p>`
-
-        let money = 0
-        for(let i = 0 ; i < data.plants.length ; i ++){
-            let argent = data.plants[i].price 
-            money += argent
-        }
-        const moneyp = document.querySelector("#money")
-        moneyp.innerHTML = `<p class="font-bold text-center relative italic" id="money"> totale de l'inventaire: ${money * totocategory }DH</p>` 
-
-        const selectcatogry =document.querySelector("#selectcatogry")
-        for(let i = 0 ;i < category.length ; i++){
-             selectcatogry.innerHTML += `<option value="${category[i]}">${category[i]}</option>`
-         
-        }           
-        console.log(category)
-
+        const selectcatogry = document.querySelector("#selectcatogry")
+        categories.forEach(c => {
+            selectcatogry.innerHTML += `<option value="${c}">${c}</option>`
+        })
     }
-    catch(error){
-          console.log(error)
+    catch (error) {
+        console.log(error)
     }
 }
-cont()
+fillCategories()    
