@@ -209,7 +209,10 @@ quantityitems.innerHTML = inputquntity2 == 0
       addplants.classList.remove("hidden")
       
     })
-
+    const exitdadd = document.querySelector("#exitdadd")
+    exitdadd.addEventListener("click", (e)=>{
+      addplants.classList.add("hidden")
+    })
 }
 
 function renderButtons() {
