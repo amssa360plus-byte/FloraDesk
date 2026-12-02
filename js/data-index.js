@@ -123,6 +123,8 @@ export function render(items) {
       </div>` )
 
     .join("")
+
+    // suprime
   list.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action='delete']")
     if (!btn) return
@@ -135,6 +137,7 @@ export function render(items) {
 
     
   })
+  // modification
   list.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action='modal']")
     if (!btn) return
@@ -144,6 +147,7 @@ export function render(items) {
     }
     const card = btn.closest("[data-card]")
     
+    // les button de conformation
     const modificationb_btn = document.querySelector("#modificationb_btn")
     modificationb_btn.classList.remove("hidden")
 
@@ -156,6 +160,7 @@ export function render(items) {
       nameproduct.textContent  = newtitle
     })
 
+    
     const confirme_price = document.querySelector("#confirme_price")
     confirme_price.addEventListener("click", (e)=>{
       const inputprice = document.querySelector("#inputprice")
