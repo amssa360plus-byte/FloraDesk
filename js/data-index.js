@@ -36,21 +36,41 @@ export async function getData() {
       const inputcatocry2 = inputcatocry.value.trim()
       const inputquantity = document.querySelector("#inputquantity")
       const inputquantity2 = inputquantity.value.trim()
-      const inputprice = document.querySelector("#inputprice")
+      const inputprice = document.querySelector("#inputpricee")
       const inputprice2 = inputprice.value.trim()
       const inputimage01 = document.querySelector("#inputimage01")
       const inputimage2 =  inputimage01.value.trim()
-       
-      allData.push({
-        id : `plt-${allData.plants + 1}`,
+        
+      if (!inputNamecatorogry2 || !inputcatocry2 || !inputquantity2 || !inputprice2 || !inputimage2) {
+        alert("Remplir tous les champs")
+        return
+      }
+
+      // object
+      const newPlant = {
+        id: `plt-${allData.length + 1}`,
         name: inputNamecatorogry2,
         category: inputcatocry2,
-        quantity: inputquantity2,
-        price : Number[inputprice2],
-        image : inputimage2,
+        quantity: Number(inputquantity2),
+        price: Number(inputprice2),
+        image: inputimage2
+      }
 
-      })
-      console.log(allData)
+      // ajouter
+      allData.push(newPlant)
+
+      totalPage = Math.ceil(allData.length / limit)
+
+      showPage(totalPage)
+
+      inputNamecatorogry.value = ""
+      inputcatocry.value = ""
+      inputquantity.value = ""
+      inputprice.value = ""
+      inputimage01.value = ""
+
+      addplants.classList.add("hidden") 
+    
     })
 
 
