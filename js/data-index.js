@@ -15,6 +15,51 @@ export async function getData() {
     }
     const data = await res.json()
     allData = data.plants
+
+
+    const add_btn = document.getElementById("add-btn")
+  const addplants = document.querySelector("#addplants")
+    add_btn.addEventListener("click", (e)=>{
+      console.log("TO TO TO MAXVER")
+      if(!confirm("Voulez-vous ajouter ?")){
+        return
+      }
+      addplants.classList.remove("hidden")
+
+    //   button confrmation
+    const confirmed_add = document.querySelector("#confirmed_add")
+    confirmed_add.addEventListener("click", (e)=>{
+          //   inputs 
+      const inputNamecatorogry = document.querySelector("#inputNamecatorogry")
+      const inputNamecatorogry2 = inputNamecatorogry.value.trim()
+      const  inputcatocry = document.querySelector("#inputcatocry")
+      const inputcatocry2 = inputcatocry.value.trim()
+      const inputquantity = document.querySelector("#inputquantity")
+      const inputquantity2 = inputquantity.value.trim()
+      const inputprice = document.querySelector("#inputprice")
+      const inputprice2 = inputprice.value.trim()
+      const inputimage01 = document.querySelector("#inputimage01")
+      const inputimage2 =  inputimage01.value.trim()
+       
+      allData.push({
+        id : `plt-${allData.plants + 1}`,
+        name: inputNamecatorogry2,
+        category: inputcatocry2,
+        quantity: inputquantity2,
+        price : Number[inputprice2],
+        image : inputimage2,
+
+      })
+      console.log(allData)
+    })
+
+
+      
+    })
+    const exitdadd = document.querySelector("#exitdadd")
+    exitdadd.addEventListener("click", (e)=>{
+      addplants.classList.add("hidden")
+    })
     const a_Z = document.querySelector("#select");
 
     a_Z.addEventListener("change", (e) => {
@@ -137,3 +182,5 @@ function renderButtons() {
 }
 
 getData()
+
+console.log(allData)
