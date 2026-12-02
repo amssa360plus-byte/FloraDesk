@@ -124,6 +124,8 @@ export function render(items) {
 
     .join("")
 
+}
+
     // suprime
   list.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action='delete']")
@@ -213,7 +215,6 @@ quantityitems.innerHTML = inputquntity2 == 0
     exitdadd.addEventListener("click", (e)=>{
       addplants.classList.add("hidden")
     })
-}
 
 function renderButtons() {
   pagination.innerHTML = ""
