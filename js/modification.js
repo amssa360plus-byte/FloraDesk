@@ -23,7 +23,10 @@
       }
       const inputtitle = document.querySelector("#inputtitle")
       const newtitle = inputtitle.value.trim()
-      console.log(newtitle)
+      if(!/^[A-Za-zÀ-ÿ' -]{2,50}$/.test(inputtitle)){
+        alert("Nom invalide")
+        return
+      }
       const nameproduct= card.querySelector("#nameproduct")
       nameproduct.textContent  = newtitle
     })
@@ -36,9 +39,13 @@
       }
       const inputprice = document.querySelector("#inputprice")
       const inputprice2 = inputprice.value.trim()
+      if(!/^\d{1,6}(\.\d{1,2})?$/.test(inputprice2)){
+        alert("Prix Invalid")
+        return
+      }
       const priceitems = card.querySelector("#priceitems")
       priceitems.textContent = inputprice2 + "DH"
-
+      
       plant.price = Number(inputprice2)
 
       updateKpis(allData)
@@ -53,6 +60,10 @@
       }
       const inputquntity = document.querySelector("#inputdir")
       const inputquntity2 = inputquntity.value.trim()
+      if(!/^(0|[1-9]\d{1,3})$/.test(inputquntity2 )){
+          alert("Quntite invalide")
+          return
+      }
 
 const quantityitems = card.querySelector("#quantityitems")
 

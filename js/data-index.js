@@ -109,13 +109,13 @@ export function render(items) {
   list.innerHTML = items
 
     .map(item => `
-      <div data-card data-id="${item.id}" class="border-2 border-solid rounded-xl w-80 h-90">
+      <div data-card data-id=${item.id} class="border-2 border-solid rounded-xl w-80  h-90 hover:translate-y-1 text-center">
       <img class="w-full h-45 object-fit rounded-xl " id="imagesrc" src="${item.image}">
         <h3 class="italic font-semibold" id="nameproduct">${item.name}</h3>
         <p class="italic font-semibold" id="priceitems">${item.price} DH</p>
         <div id="quantityitems">
         ${item.quantity < 5
-        ? `<span class="italic font-semibold bg-red-300 rounded-xl"> quantity: termine</span>`
+        ? `<span class="italic font-semibold bg-red-300 rounded-xl"> Stock critique: ${item.quantity}</span>`
         : `<span class="italic font-semibold bg-green-300 rounded-xl"> quantity : ${item.quantity}</span>`
       }
       </div>
