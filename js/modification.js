@@ -84,7 +84,6 @@ quantityitems.innerHTML = inputquntity2 == 0
         const inputimage = document.querySelector("#inputimage")
         const imagesrc = card.querySelector("#imagesrc")
         const imagesrc2 = inputimage.value.trim()
-        console.log("test")
         imagesrc.src = imagesrc2
       })
 
