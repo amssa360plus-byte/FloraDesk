@@ -15,7 +15,7 @@
     // les button de conformation
     const modificationb_btn = document.querySelector("#modificationb_btn")
     modificationb_btn.classList.remove("hidden")
-
+      
     const confirme_title = document.querySelector("#confirme_title")
     confirme_title.addEventListener("click", (e)=>{
       if(!confirm("Souhaitez-vous modifier le nom ?")){
@@ -23,6 +23,7 @@
       }
       const inputtitle = document.querySelector("#inputtitle")
       const newtitle = inputtitle.value.trim()
+
       if(!/^[A-Za-zÀ-ÿ' -]{2,50}$/.test(inputtitle)){
         alert("Nom invalide")
         return
@@ -91,5 +92,7 @@ quantityitems.innerHTML = inputquntity2 == 0
     exitmodification.addEventListener("click", (e)=>{
       modificationb_btn.classList.add("hidden")
     })
+
+    
     
   })        
