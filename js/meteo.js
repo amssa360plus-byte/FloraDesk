@@ -16,7 +16,7 @@ async function metro(inputevo) {
 
         const ville = datameteo.results[0];
 
-        
+
         const weather = await fetch(
             `https://api.open-meteo.com/v1/forecast?latitude=${ville.latitude}&longitude=${ville.longitude}&current=temperature_2m&timezone=auto`
         );
@@ -25,13 +25,19 @@ async function metro(inputevo) {
 
         const data = await weather.json();
 
-        
+
         const C = document.querySelector("#C");
         const city = document.querySelector("#city");
 
         C.textContent = `${data.current.temperature_2m}°C`;
         city.textContent = `City: ${ville.name}`;
+        const temperature = data.current.temperature_2m
 
+        if (temperature > 20) {
+            alert("Temperature: " + temperature + "°C\n Température élevée ! Arrosage nécessaire")
+        } else {
+            alert("Temperature: " + temperature + "°C\n Arrosage non nécessaire pour le moment")
+        }
     } catch (error) {
         console.error(error);
     }
