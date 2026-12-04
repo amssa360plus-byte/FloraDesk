@@ -83,7 +83,17 @@ export async function getData() {
     const searcheInput = document.querySelector("#serche")
     searcheInput.addEventListener("input", (e) => {
       searchValue = e.target.value.toLowerCase()
-      const result = allData.filter(se => se.name.toLowerCase().includes(searchValue))
+      const result = allData.filter(se => se.name.toLowerCase().includes(searchValue) )
+       if (result.length === 0) {
+    list.innerHTML = `
+      <p class="text-red-600 font-bold text-center text-xl w-full py-8">
+        Aucune plante trouvée !
+      </p>
+    `
+    pagination.innerHTML = ""
+    return
+  }
+  
       totalPage = Math.ceil(result.length / limit)
       const item = result.slice(0, limit)
       render(item)
