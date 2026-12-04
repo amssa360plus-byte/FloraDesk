@@ -39,4 +39,5 @@ Ce projet a été réalisé dans le cadre de notre formation Web Full Stack à Y
 
 ![FloraDesk Dashboard](./screenshots/image.png)
 
-**FloraDesk – Une gestion simple et pratique des plantes.** 🌿
+**FloraDesk – Une gestion simple et pratique des plantes.** 
+**JAWAD AMSA** 
