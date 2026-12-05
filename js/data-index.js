@@ -16,89 +16,59 @@ export async function getData() {
     }
     const data = await res.json()
     allData = data.plants
+    let currentPage = 1;
 
-    const a_Z = document.querySelector("#select");
-
-    a_Z.addEventListener("change", (e) => {
-      const value = e.target.value;
-
-      if (value === "A-Z") {
-        let result = allData.sort((a, b) => a.name.localeCompare(b.name));
-        const item = result.slice(0, limit)
-        render(item)
-      }
-
-      else if (value === "Z-A") {
-        let result = allData.sort((a, b) => b.name.localeCompare(a.name));
-        const item = result.slice(0, limit)
-        render(item)
-      }
-      else if (value === "decroissant") {
-        let result = allData.sort((a, b) => b.price - a.price)
-        const item = result.slice(0, limit)
-        render(item)
-      }
-      else if (value === "croissant") {
-        let result = allData.sort((a, b) => a.price - b.price)
-        const item = result.slice(0, limit)
-        render(item)
-      }
-
-    })
-    const selectcatogry = document.querySelector("#selectcatogry")
-    selectcatogry.addEventListener("change", (e) => {
-      const value = e.target.value;
-      if (value === "Aromatique") {
-        const result = allData.filter(se => se.category.includes(value))
-        const item = result.slice(0, limit)
-        render(item)
-      }
-      else if (value === "Plante d'intérieur") {
-        const result = allData.filter(se => se.category.includes(value))
-        const item = result.slice(0, limit)
-        render(item)
-      }
-
-      else if (value === "Arbre fruitier") {
-        const result = allData.filter(se => se.category.includes(value))
-        const item = result.slice(0, limit)
-        render(item)
-      }
-      else if (value === "Succulente") {
-        const result = allData.filter(se => se.category.includes(value))
-        const item = result.slice(0, limit)
-        render(item)
-      }
-      else if (value === "Plante ornementale") {
-        const result = allData.filter(se => se.category.includes(value))
-        const item = result.slice(0, limit)
-        render(item)
-      }
-    })
+const a_Z = document.querySelector("#select");
+const selectcatogry = document.querySelector("#selectcatogry");
+const searcheInput = document.querySelector("#serche");
 
 
+function update() {
+  const text = searcheInput.value.trim().toLowerCase();
+  const category = selectcatogry.value;
+  const sort = a_Z.value;
 
-    totalPage = Math.ceil(allData.length / limit)
+  let result = allData.filter((se) =>
+    se.name.toLowerCase().includes(text)
+  );
 
-    const searcheInput = document.querySelector("#serche")
-    searcheInput.addEventListener("input", (e) => {
-      searchValue = e.target.value.toLowerCase()
-      const result = allData.filter(se => se.name.toLowerCase().includes(searchValue) )
-       if (result.length === 0) {
+  if (category && category !== "all") {
+    result = result.filter((se) => se.category === category);
+  }
+
+  if (sort === "A-Z") {
+    result.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sort === "Z-A") {
+    result.sort((a, b) => b.name.localeCompare(a.name));
+  } else if (sort === "decroissant") {
+    result.sort((a, b) => b.price - a.price);
+  } else if (sort === "croissant") {
+    result.sort((a, b) => a.price - b.price);
+  }
+
+  if (result.length === 0) {
     list.innerHTML = `
       <p class="text-red-600 font-bold text-center text-xl w-full py-8">
         Aucune plante trouvée !
-      </p>
-    `
-    pagination.innerHTML = ""
-    return
+      </p>`;
+    pagination.innerHTML = "";
+    return;
   }
+
+  totalPage = Math.ceil(result.length / limit);
+  if (currentPage > totalPage) currentPage = 1;
+
+  const start = (currentPage - 1) * limit;
+  render(result.slice(start, start + limit));
+}
+
+a_Z.addEventListener("change", () => { currentPage = 1; update(); });
+selectcatogry.addEventListener("change", () => { currentPage = 1; update(); });
+searcheInput.addEventListener("input", () => { currentPage = 1; update(); });
+
+update();
   
-      totalPage = Math.ceil(result.length / limit)
-      const item = result.slice(0, limit)
-      render(item)
-      console.log(result)
-    })
+      
     showPage(1)
   } catch (error) {
     console.error(error)
