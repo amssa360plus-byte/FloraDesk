@@ -119,7 +119,7 @@ export function render(items) {
   list.innerHTML = items
 
     .map(item => `
-      <div data-card data-id=${item.id} class="border-2 border-solid rounded-xl w-80  h-90 hover:translate-y-1 text-center">
+      <div data-price=${item.price} data-card = "card" data-id=${item.id} class="border-2 border-solid rounded-xl w-80  h-90 hover:translate-y-1 text-center">
       <img class="w-full h-45 object-fit rounded-xl " id="imagesrc" src="${item.image}">
         <h3 class="italic font-semibold" id="nameproduct">${item.name}</h3>
         <p class="italic font-semibold" id="priceitems">${item.price} DH</p>
@@ -137,6 +137,7 @@ export function render(items) {
         )
 
     .join("")
+  
 
 }
 function renderButtons() {
@@ -167,7 +168,7 @@ confirmed_add.addEventListener("click", () => {
   const inputprice = document.querySelector("#inputpricee")
   const inputimage01 = document.querySelector("#inputimage01")
 
-  const name = inputNamecatorogry.value.trim()
+  const name = inputNamecatorogry.value
   const category = inputcatocry.value.trim()
   const quantity = inputquantity.value.trim()
   const price = inputprice.value.trim()

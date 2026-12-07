@@ -25,6 +25,7 @@ async function fillCategories() {
         const selectcatogry = document.querySelector("#selectcatogry")
         categories.forEach(c => {
             selectcatogry.innerHTML += `<option value="${c}">${c}</option>`
+  
         })
     }
     catch (error) {
